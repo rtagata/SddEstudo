@@ -74,6 +74,128 @@ public class ContaTests
         Assert.Empty(conta.Extrato);
     }
 
+    [Fact]
+    public void Transferir_atualiza_os_dois_saldos_e_os_dois_extratos()
+    {
+        var origem = CriarConta();
+        var destino = CriarConta();
+        origem.Depositar(200m);
+
+        var movimentacao = origem.Transferir(destino, 75m, "transferencia-1");
+
+        Assert.Equal(125m, origem.Saldo);
+        Assert.Equal(75m, destino.Saldo);
+        Assert.Equal(TipoMovimentacao.Transferencia, movimentacao.Tipo);
+        Assert.Equal("transferencia-1", movimentacao.ChaveIdempotencia);
+        Assert.Equal(2, origem.Extrato.Count);
+        Assert.Single(destino.Extrato);
+        Assert.Equal(75m, Assert.Single(destino.Extrato).Valor);
+        Assert.Equal($"Conta {origem.Id:D}", Assert.Single(destino.Extrato).Origem);
+        Assert.Equal($"Conta {destino.Id:D}", Assert.Single(destino.Extrato).Destino);
+    }
+
+    [Fact]
+    public void Transferir_sem_saldo_recusa_sem_alterar_nenhuma_conta()
+    {
+        var origem = CriarConta();
+        var destino = CriarConta();
+
+        Assert.Throws<InvalidOperationException>(
+            () => origem.Transferir(destino, 1m, "transferencia-sem-saldo"));
+
+        Assert.Equal(0m, origem.Saldo);
+        Assert.Equal(0m, destino.Saldo);
+        Assert.Empty(origem.Extrato);
+        Assert.Empty(destino.Extrato);
+    }
+
+    [Fact]
+    public void Transferir_com_mesma_chave_nao_cobra_duas_vezes()
+    {
+        var origem = CriarConta();
+        var destino = CriarConta();
+        origem.Depositar(200m);
+
+        var primeira = origem.Transferir(destino, 75m, "chave-unica");
+        var repetida = origem.Transferir(destino, 75m, "chave-unica");
+
+        Assert.Same(primeira, repetida);
+        Assert.Equal(125m, origem.Saldo);
+        Assert.Equal(75m, destino.Saldo);
+        Assert.Equal(2, origem.Extrato.Count);
+        Assert.Single(destino.Extrato);
+    }
+
+    [Fact]
+    public void Transferir_com_mesma_chave_e_valor_diferente_recusa_com_motivo()
+    {
+        var origem = CriarConta();
+        var destino = CriarConta();
+        origem.Depositar(200m);
+        origem.Transferir(destino, 75m, "chave-conflito");
+
+        var erro = Assert.Throws<InvalidOperationException>(
+            () => origem.Transferir(destino, 25m, "chave-conflito"));
+
+        Assert.Equal(
+            "A chave de idempotência já foi usada com dados diferentes.",
+            erro.Message);
+        Assert.Equal(125m, origem.Saldo);
+        Assert.Equal(75m, destino.Saldo);
+        Assert.Equal(2, origem.Extrato.Count);
+        Assert.Single(destino.Extrato);
+    }
+
+    [Fact]
+    public void Transferir_com_mesma_chave_e_destino_diferente_recusa_com_motivo()
+    {
+        var origem = CriarConta();
+        var primeiroDestino = CriarConta();
+        var segundoDestino = CriarConta();
+        origem.Depositar(200m);
+        origem.Transferir(primeiroDestino, 75m, "chave-destino");
+
+        var erro = Assert.Throws<InvalidOperationException>(
+            () => origem.Transferir(segundoDestino, 75m, "chave-destino"));
+
+        Assert.Equal(
+            "A chave de idempotência já foi usada com dados diferentes.",
+            erro.Message);
+        Assert.Equal(125m, origem.Saldo);
+        Assert.Equal(75m, primeiroDestino.Saldo);
+        Assert.Equal(0m, segundoDestino.Saldo);
+        Assert.Equal(2, origem.Extrato.Count);
+        Assert.Single(primeiroDestino.Extrato);
+        Assert.Empty(segundoDestino.Extrato);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData("   ")]
+    public void Transferir_sem_chave_recusa(string chave)
+    {
+        var origem = CriarConta();
+        var destino = CriarConta();
+
+        Assert.Throws<ArgumentException>(
+            () => origem.Transferir(destino, 1m, chave));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void Transferir_valor_nao_positivo_recusa(decimal valor)
+    {
+        var origem = CriarConta();
+        var destino = CriarConta();
+
+        Assert.Throws<ArgumentOutOfRangeException>(
+            () => origem.Transferir(destino, valor, "chave-invalida"));
+
+        Assert.Equal(0m, origem.Saldo);
+        Assert.Equal(0m, destino.Saldo);
+    }
+
     private static Conta CriarConta() =>
         Conta.Criar(Cliente.Criar("Ana Silva", "52998224725"));
 

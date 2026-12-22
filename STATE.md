@@ -1,6 +1,6 @@
 # STATE - onde paramos
 
-Ultima atualizacao: 2026-12-22, T03 concluida.
+Ultima atualizacao: 2026-12-22, T04 concluida.
 
 ## Onde estamos
 
@@ -12,6 +12,9 @@ motivo explicito.
 depositos positivos no extrato cronologico. A conta recebe um
 `TimeProvider` opcional, padrao `TimeProvider.System`, para datar
 movimentacoes.
+T04 implementa transferencia atomica, recusa sem saldo e idempotencia.
+A mesma chave devolve a transferencia original quando destino e valor
+sao iguais; destino ou valor diferente recusa explicitamente.
 As regras de documento foram fechadas em 2026-12-22:
 o documento sera guardado normalizado, apenas com digitos;
 letras invalidam o documento mesmo se os digitos forem validos;
@@ -25,7 +28,7 @@ T06 e o fechamento com README e modelo reutilizavel.
 
 ## Proxima tarefa
 
-T04: transferencia, recusa sem saldo e idempotencia.
+T05: limite diario e auditoria.
 
 ## Evidencias
 
@@ -42,6 +45,10 @@ T04: transferencia, recusa sem saldo e idempotencia.
 - T03 criou conta com saldo inicial zero, deposito validado e extrato cronologico.
 - O teste com relogio falso confirma a data da movimentacao pelo `TimeProvider`.
 - `dotnet test SddEstudo.slnx --no-restore`: passou com 14 testes aprovados.
+- T04 criou transferencia atomica, recusa sem saldo e idempotencia.
+- Mesma chave com mesmos dados devolve a movimentacao original.
+- Mesma chave com valor ou destino diferente recusa explicitamente.
+- `dotnet test SddEstudo.slnx --no-restore`: passou com 23 testes aprovados.
 
 ## Armadilhas conhecidas
 

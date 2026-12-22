@@ -2,7 +2,8 @@ namespace SddEstudo;
 
 public enum TipoMovimentacao
 {
-    Deposito
+    Deposito,
+    Transferencia
 }
 
 public sealed record Movimentacao
@@ -14,7 +15,8 @@ public sealed record Movimentacao
         string destino,
         decimal valor,
         DateTimeOffset dataHora,
-        long sequencia)
+        long sequencia,
+        string? chaveIdempotencia = null)
     {
         Id = id;
         Tipo = tipo;
@@ -23,6 +25,7 @@ public sealed record Movimentacao
         Valor = valor;
         DataHora = dataHora;
         Sequencia = sequencia;
+        ChaveIdempotencia = chaveIdempotencia;
     }
 
     public Guid Id { get; }
@@ -36,6 +39,8 @@ public sealed record Movimentacao
     public decimal Valor { get; }
 
     public DateTimeOffset DataHora { get; }
+
+    public string? ChaveIdempotencia { get; }
 
     internal long Sequencia { get; }
 }

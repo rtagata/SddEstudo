@@ -17,6 +17,9 @@ conta, saldo, extrato, transferencia entre contas, limites e auditoria.
 - R2. Conta tem saldo e extrato de movimentacoes.
 - R3. Transferencia move valor entre contas de forma atomica:
   ou sai de uma e entra na outra, ou nao acontece nada.
+  - R3.1. Repetir a mesma chave de idempotencia somente devolve a
+    transferencia original quando conta de destino e valor forem iguais.
+    Reusar a chave com destino ou valor diferente e erro explicito.
 - R4. Limite diario por conta barra transferencia acima do teto.
 - R5. Toda movimentacao gera registro de auditoria.
 
