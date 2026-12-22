@@ -16,6 +16,11 @@ Siga esta ordem antes de codar qualquer coisa:
 ## Regras de trabalho
 
 - Uma tarefa por vez, na ordem das dependencias.
+- Em ponto de decisao em aberto, quando a spec nao define o que fazer
+  e a escolha altera comportamento, regra de negocio ou desenho, pare
+  e pergunte ao Rafael antes de implementar. Apresente as opcoes e a
+  consequencia de cada uma. Somente detalhes internos sem efeito
+  visivel podem ser decididos pela assistente.
 - Tarefa so vira `done` com evidencia: teste passando ou commit.
   Checkbox marcado sem evidencia nao conta.
 - Ao terminar uma tarefa, atualize `tasks.md` e `STATE.md` no mesmo
