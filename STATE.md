@@ -1,6 +1,6 @@
 # STATE - onde paramos
 
-Ultima atualizacao: 2026-12-22, correção dos requisitos R1.1-R1.3 da T02 registrada.
+Ultima atualizacao: 2026-12-22, escopo do estudo reduzido para seis tarefas.
 
 ## Onde estamos
 
@@ -13,10 +13,15 @@ o documento sera guardado normalizado, apenas com digitos;
 letras invalidam o documento mesmo se os digitos forem validos;
 a recusa tera motivo especifico: vazio, tamanho errado,
 digitos iguais ou digito verificador errado.
+Em 2026-12-22, o escopo foi reduzido para seis tarefas.
+Antifraude, Pix e notificacoes foram retirados do escopo do estudo.
+T03 agora agrupa conta, deposito e extrato; T04 agrupa transferencia,
+recusa sem saldo e idempotencia; T05 agrupa limite diario e auditoria;
+T06 e o fechamento com README e modelo reutilizavel.
 
 ## Proxima tarefa
 
-T03: conta com saldo inicial zero.
+T03: conta, deposito e extrato.
 
 ## Evidencias
 

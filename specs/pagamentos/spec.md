@@ -3,8 +3,7 @@
 ## 1. O que e
 
 Plataforma ficticia de pagamentos para estudo de SDD: cliente com
-conta, saldo, extrato, transferencia entre contas, Pix simulado,
-limites, antifraude simples, notificacoes e auditoria.
+conta, saldo, extrato, transferencia entre contas, limites e auditoria.
 
 ## 2. Requisitos
 
@@ -18,15 +17,15 @@ limites, antifraude simples, notificacoes e auditoria.
 - R2. Conta tem saldo e extrato de movimentacoes.
 - R3. Transferencia move valor entre contas de forma atomica:
   ou sai de uma e entra na outra, ou nao acontece nada.
-- R4. Pix simulado usa chave (e-mail ou telefone) para achar a conta.
-- R5. Limite diario por conta barra transferencia acima do teto.
-- R6. Antifraude simples segura transferencia suspeita para revisao.
-- R7. Toda movimentacao gera auditoria e notificacao ao cliente.
+- R4. Limite diario por conta barra transferencia acima do teto.
+- R5. Toda movimentacao gera registro de auditoria.
 
 ## 3. Fora do escopo
 
 - Dinheiro real, integracao com banco central, cartao de credito.
 - Aplicativo movel. A plataforma e API e biblioteca.
+- Antifraude, Pix (incluindo busca por chave) e notificacoes ao cliente
+  estao fora do escopo deste estudo.
 
 ## 4. Criterios de aceite gerais
 
