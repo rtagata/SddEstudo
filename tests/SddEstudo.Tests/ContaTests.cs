@@ -169,6 +169,85 @@ public class ContaTests
         Assert.Empty(segundoDestino.Extrato);
     }
 
+    [Fact]
+    public void Transferir_dentro_do_limite_diario_passa()
+    {
+        var relogio = new RelogioFalso(
+            new DateTimeOffset(2026, 12, 22, 10, 0, 0, TimeSpan.Zero));
+        var origem = new Conta(
+            Cliente.Criar("Ana Silva", "52998224725"),
+            relogio);
+        var destino = CriarConta();
+        origem.Depositar(2000m);
+
+        origem.Transferir(destino, 600m, "limite-parte-1");
+        origem.Transferir(destino, 400m, "limite-parte-2");
+
+        Assert.Equal(1000m, origem.Saldo);
+        Assert.Equal(1000m, destino.Saldo);
+    }
+
+    [Fact]
+    public void Transferir_estourando_limite_recusa_sem_alterar_saldos()
+    {
+        var relogio = new RelogioFalso(
+            new DateTimeOffset(2026, 12, 22, 10, 0, 0, TimeSpan.Zero));
+        var origem = new Conta(
+            Cliente.Criar("Ana Silva", "52998224725"),
+            relogio);
+        var destino = CriarConta();
+        origem.Depositar(2000m);
+        origem.Transferir(destino, 600m, "limite-ok");
+
+        var erro = Assert.Throws<InvalidOperationException>(
+            () => origem.Transferir(destino, 401m, "limite-estouro"));
+
+        Assert.Equal("Limite diário de R$ 1.000,00 excedido.", erro.Message);
+        Assert.Equal(1400m, origem.Saldo);
+        Assert.Equal(600m, destino.Saldo);
+        Assert.Equal(2, origem.Extrato.Count);
+        Assert.Single(destino.Extrato);
+    }
+
+    [Fact]
+    public void Transferir_no_dia_seguinte_libera_limite()
+    {
+        var relogio = new RelogioFalso(
+            new DateTimeOffset(2026, 12, 22, 23, 0, 0, TimeSpan.Zero));
+        var origem = new Conta(
+            Cliente.Criar("Ana Silva", "52998224725"),
+            relogio);
+        var destino = CriarConta();
+        origem.Depositar(2000m);
+        origem.Transferir(destino, 1000m, "dia-22");
+
+        relogio.AvancarPara(
+            new DateTimeOffset(2026, 12, 23, 1, 0, 0, TimeSpan.Zero));
+        origem.Transferir(destino, 1000m, "dia-23");
+
+        Assert.Equal(0m, origem.Saldo);
+        Assert.Equal(2000m, destino.Saldo);
+    }
+
+    [Fact]
+    public void Deposito_e_transferencia_geram_auditoria()
+    {
+        var origem = CriarConta();
+        var destino = CriarConta();
+        origem.Depositar(500m);
+
+        origem.Transferir(destino, 100m, "auditoria-1");
+
+        Assert.Single(origem.Auditoria, auditoria =>
+            auditoria.Tipo == TipoMovimentacao.Deposito);
+        Assert.Single(origem.Auditoria, auditoria =>
+            auditoria.Tipo == TipoMovimentacao.Transferencia);
+        Assert.Single(destino.Auditoria, auditoria =>
+            auditoria.Tipo == TipoMovimentacao.Transferencia);
+        Assert.All(origem.Auditoria, auditoria =>
+            Assert.Equal(origem.Id, auditoria.ContaId));
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("   ")]
@@ -201,6 +280,11 @@ public class ContaTests
 
     private sealed class RelogioFalso(DateTimeOffset dataAtual) : TimeProvider
     {
-        public override DateTimeOffset GetUtcNow() => dataAtual;
+        private DateTimeOffset _dataAtual = dataAtual;
+
+        public override DateTimeOffset GetUtcNow() => _dataAtual;
+
+        public void AvancarPara(DateTimeOffset dataAtual) =>
+            _dataAtual = dataAtual;
     }
 }

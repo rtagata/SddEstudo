@@ -9,9 +9,13 @@ public sealed class Conta
 
     private readonly TimeProvider _timeProvider;
     private readonly List<Movimentacao> _movimentacoes = [];
+    private readonly List<RegistroAuditoria> _auditoria = [];
     private readonly Dictionary<string, TransferenciaIdempotente> _transferenciasPorChave = [];
+    private readonly Dictionary<DateOnly, decimal> _transferenciasPorDia = [];
     private readonly object _syncRoot = new();
     private long _proximaSequencia;
+
+    public const decimal LimiteDiarioTransferencia = 1000m;
 
     public Conta(Cliente titular, TimeProvider? timeProvider = null)
     {
@@ -33,6 +37,9 @@ public sealed class Conta
             .OrderBy(movimentacao => movimentacao.DataHora)
             .ThenBy(movimentacao => movimentacao.Sequencia)
             .ToArray();
+
+    public IReadOnlyList<RegistroAuditoria> Auditoria =>
+        _auditoria.ToArray();
 
     public static Conta Criar(Cliente titular) => new(titular);
 
@@ -59,6 +66,15 @@ public sealed class Conta
                 _proximaSequencia++);
 
             _movimentacoes.Add(movimentacao);
+            _auditoria.Add(new RegistroAuditoria(
+                movimentacao.Id,
+                Id,
+                movimentacao.Tipo,
+                movimentacao.Origem,
+                movimentacao.Destino,
+                movimentacao.Valor,
+                movimentacao.DataHora,
+                movimentacao.ChaveIdempotencia));
             Saldo = novoSaldo;
         }
     }
@@ -120,6 +136,14 @@ public sealed class Conta
                 }
 
                 var dataHora = _timeProvider.GetUtcNow();
+                var dia = DateOnly.FromDateTime(dataHora.UtcDateTime);
+                var totalNoDia = _transferenciasPorDia.GetValueOrDefault(dia);
+                if (totalNoDia + valor > LimiteDiarioTransferencia)
+                {
+                    throw new InvalidOperationException(
+                        "Limite diário de R$ 1.000,00 excedido.");
+                }
+
                 var idTransferencia = Guid.NewGuid();
                 var origem = $"Conta {Id:D}";
                 var destinoTexto = $"Conta {destino.Id:D}";
@@ -148,12 +172,31 @@ public sealed class Conta
                 destino.Saldo += valor;
                 _movimentacoes.Add(movimentacaoOrigem);
                 destino._movimentacoes.Add(movimentacaoDestino);
+                _auditoria.Add(new RegistroAuditoria(
+                    movimentacaoOrigem.Id,
+                    Id,
+                    movimentacaoOrigem.Tipo,
+                    movimentacaoOrigem.Origem,
+                    movimentacaoOrigem.Destino,
+                    movimentacaoOrigem.Valor,
+                    movimentacaoOrigem.DataHora,
+                    movimentacaoOrigem.ChaveIdempotencia));
+                destino._auditoria.Add(new RegistroAuditoria(
+                    movimentacaoDestino.Id,
+                    destino.Id,
+                    movimentacaoDestino.Tipo,
+                    movimentacaoDestino.Origem,
+                    movimentacaoDestino.Destino,
+                    movimentacaoDestino.Valor,
+                    movimentacaoDestino.DataHora,
+                    movimentacaoDestino.ChaveIdempotencia));
                 _transferenciasPorChave.Add(
                     chaveNormalizada,
                     new TransferenciaIdempotente(
                         movimentacaoOrigem,
                         destino.Id,
                         valor));
+                _transferenciasPorDia[dia] = totalNoDia + valor;
 
                 return movimentacaoOrigem;
             }

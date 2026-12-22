@@ -1,6 +1,6 @@
 # STATE - onde paramos
 
-Ultima atualizacao: 2026-12-22, T04 concluida.
+Ultima atualizacao: 2026-12-22, T05 concluida.
 
 Em 2026-12-22 foi registrada em AGENTS.md a regra de decisao:
 quando a spec nao responder uma escolha que altera comportamento,
@@ -21,6 +21,10 @@ movimentacoes.
 T04 implementa transferencia atomica, recusa sem saldo e idempotencia.
 A mesma chave devolve a transferencia original quando destino e valor
 sao iguais; destino ou valor diferente recusa explicitamente.
+T05 implementa o limite diario de R$ 1.000,00 por conta de origem,
+somando transferencias enviadas no dia pelo relogio injetado.
+Estouro recusa integralmente sem alterar saldos; virar o dia libera
+novamente o limite. Depositos e transferencias geram auditoria imutavel.
 As regras de documento foram fechadas em 2026-12-22:
 o documento sera guardado normalizado, apenas com digitos;
 letras invalidam o documento mesmo se os digitos forem validos;
@@ -55,6 +59,11 @@ T05: limite diario e auditoria.
 - Mesma chave com mesmos dados devolve a movimentacao original.
 - Mesma chave com valor ou destino diferente recusa explicitamente.
 - `dotnet test SddEstudo.slnx --no-restore`: passou com 23 testes aprovados.
+- T05 criou limite diario de R$ 1.000,00 e auditoria imutavel.
+- Testes confirmam dentro do teto, estouro sem mudança de saldo,
+  liberacao no dia seguinte pelo relogio falso e auditoria de
+  deposito e transferencia.
+- `dotnet test SddEstudo.slnx --no-restore`: passou com 27 testes aprovados.
 
 ## Armadilhas conhecidas
 

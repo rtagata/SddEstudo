@@ -21,7 +21,16 @@ conta, saldo, extrato, transferencia entre contas, limites e auditoria.
     transferencia original quando conta de destino e valor forem iguais.
     Reusar a chave com destino ou valor diferente e erro explicito.
 - R4. Limite diario por conta barra transferencia acima do teto.
-- R5. Toda movimentacao gera registro de auditoria.
+  - R4.1. Em 2026-12-22, por decisao de requisito, o limite diario
+    passou a ser de R$ 1.000,00 por conta de origem. O motivo da
+    mudanca foi fechar o teto antes da implementacao da T05.
+  - R4.2. A soma considera apenas transferencias enviadas pela conta
+    no dia, segundo o relogio injetado em TimeProvider.
+  - R4.3. Transferencia que faz a soma estourar o teto e recusada
+    integralmente, sem valor parcial e sem alterar qualquer saldo.
+  - R4.4. Quando o dia muda no relogio injetado, o acumulado diario
+    anterior deixa de valer e o limite volta a estar disponivel.
+- R5. Toda movimentacao gera registro de auditoria imutavel.
 
 ## 3. Fora do escopo
 
