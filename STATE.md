@@ -1,6 +1,6 @@
 # STATE - onde paramos
 
-Ultima atualizacao: 2026-12-22, escopo do estudo reduzido para seis tarefas.
+Ultima atualizacao: 2026-12-22, T03 concluida.
 
 ## Onde estamos
 
@@ -8,6 +8,10 @@ Criada a solucao .NET 10 `SddEstudo.slnx`, com a biblioteca
 `src/SddEstudo` e o projeto de testes `tests/SddEstudo.Tests`.
 O modelo `Cliente` valida CPF e rejeita documento invalido com
 motivo explicito.
+`Conta` pertence a um cliente, inicia com saldo zero e registra
+depositos positivos no extrato cronologico. A conta recebe um
+`TimeProvider` opcional, padrao `TimeProvider.System`, para datar
+movimentacoes.
 As regras de documento foram fechadas em 2026-12-22:
 o documento sera guardado normalizado, apenas com digitos;
 letras invalidam o documento mesmo se os digitos forem validos;
@@ -21,7 +25,7 @@ T06 e o fechamento com README e modelo reutilizavel.
 
 ## Proxima tarefa
 
-T03: conta, deposito e extrato.
+T04: transferencia, recusa sem saldo e idempotencia.
 
 ## Evidencias
 
@@ -35,6 +39,9 @@ T03: conta, deposito e extrato.
 - Letras foram adicionadas ao conjunto de recusas, com motivo específico.
 - Motivos específicos cobertos: vazio, tamanho errado, dígitos iguais e dígito verificador errado.
 - `dotnet test SddEstudo.slnx --no-restore`: passou com 8 testes aprovados.
+- T03 criou conta com saldo inicial zero, deposito validado e extrato cronologico.
+- O teste com relogio falso confirma a data da movimentacao pelo `TimeProvider`.
+- `dotnet test SddEstudo.slnx --no-restore`: passou com 14 testes aprovados.
 
 ## Armadilhas conhecidas
 
