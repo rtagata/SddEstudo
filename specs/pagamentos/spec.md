@@ -9,6 +9,12 @@ limites, antifraude simples, notificacoes e auditoria.
 ## 2. Requisitos
 
 - R1. Cliente se cadastra com documento valido e ganha uma conta.
+  - R1.1. O documento e guardado normalizado, contendo somente os digitos,
+    sem pontuacao ou mascara.
+  - R1.2. Documento com letras e recusado, ainda que seus digitos atendam
+    aos calculos de validacao.
+  - R1.3. Documento recusado informa um motivo especifico: vazio, tamanho
+    errado, digitos iguais ou digito verificador errado.
 - R2. Conta tem saldo e extrato de movimentacoes.
 - R3. Transferencia move valor entre contas de forma atomica:
   ou sai de uma e entra na outra, ou nao acontece nada.

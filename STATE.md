@@ -1,6 +1,6 @@
 # STATE - onde paramos
 
-Ultima atualizacao: 2026-12-22, T02 concluida.
+Ultima atualizacao: 2026-12-22, decisao de requisitos da T02 registrada.
 
 ## Onde estamos
 
@@ -8,6 +8,11 @@ Criada a solucao .NET 10 `SddEstudo.slnx`, com a biblioteca
 `src/SddEstudo` e o projeto de testes `tests/SddEstudo.Tests`.
 O modelo `Cliente` valida CPF e rejeita documento invalido com
 motivo explicito.
+As regras de documento foram fechadas em 2026-12-22:
+o documento sera guardado normalizado, apenas com digitos;
+letras invalidam o documento mesmo se os digitos forem validos;
+a recusa tera motivo especifico: vazio, tamanho errado,
+digitos iguais ou digito verificador errado.
 
 ## Proxima tarefa
 
