@@ -29,6 +29,37 @@ spec e os testes, e identificar a próxima tarefa. A sessão confirmou
 que havia parado em T03 e continuou em T04. Isso provou que o estado
 de retomada funciona independentemente da conversa anterior.
 
+## Comando zero: gerando a papelada
+
+```text
+Quero iniciar um projeto usando Spec-Driven Development.
+Crie a papelada de retomada antes de qualquer código:
+1. AGENTS.md: manual de retomada — ordem de leitura
+(STATE.md, constitution, spec, tasks), conferir git status e
+testes com o repositório vencendo sobre o STATE, dizer onde
+parou antes de codar; regras de trabalho: uma tarefa por vez
+na ordem das dependências, done só com evidência, atualizar
+tasks.md e STATE.md no mesmo commit do código, decisão
+técnica vira arquivo em docs/decisions/, dúvida de requisito
+volta para a spec, segredo nunca no repositório; em ponto de
+decisão em aberto que muda comportamento, regra de negócio ou
+desenho, pare e pergunte ao desenvolvedor com opções e
+consequências.
+2. docs/constitution.md: regras invioláveis do projeto.
+3. specs/<nome>/spec.md: requisitos com IDs, fora de escopo e
+critérios de aceite observáveis.
+4. specs/<nome>/plan.md: fases em ordem, com dependências.
+5. specs/<nome>/tasks.md: uma tarefa por linha, com status,
+dependência, critério de aceite e evidência exigida.
+6. STATE.md: onde parou, próxima tarefa, evidências e
+decisões fechadas.
+Não escreva código nesta etapa, só a papelada. Commit ao
+final e pare para minha aprovação.
+```
+
+Este comando roda uma vez, no nascimento do projeto, e os comandos 1 a 7
+pressupõem que a papelada já exista.
+
 ## Comandos usados no estudo
 
 ### 1. Execução controlada de tarefas

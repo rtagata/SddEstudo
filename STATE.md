@@ -70,6 +70,8 @@ Nenhuma. Todas as tarefas T01 a T06 foram concluídas.
 - Ajustes finais de T06: comandos 2 a 7 registrados literalmente
   em blocos copiáveis, com os textos exatos dos comandos fornecidos,
   e seção de como rodar com estrutura src/tests e cobertura da suíte.
+- README ganhou o "Comando zero: gerando a papelada", executado uma vez
+  no nascimento do projeto; os comandos 1 a 7 pressupõem a papelada existente.
 
 ## Armadilhas conhecidas
 
