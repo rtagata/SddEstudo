@@ -6,7 +6,7 @@ Done exige evidencia: teste passando ou commit.
 | ID | Tarefa | Depende de | Status | Criterio de aceite | Evidencia |
 |----|--------|-----------|--------|--------------------|-----------|
 | T01 | Criar solucao .NET 10 e projeto de testes | - | done | build e teste vazio passam | `dotnet build SddEstudo.slnx --no-restore`: 0 erros; `dotnet test SddEstudo.slnx --no-build --no-restore`: 1 aprovado |
-| T02 | Modelo de cliente com validacao de documento | T01 | todo | documento invalido recusado com motivo | |
+| T02 | Modelo de cliente com validacao de documento | T01 | done | documento invalido recusado com motivo | `dotnet test SddEstudo.slnx --no-restore`: 5 aprovados; `dotnet build SddEstudo.slnx --no-restore`: 0 erros |
 | T03 | Conta com saldo inicial zero | T02 | todo | conta nova nasce com saldo 0 | |
 | T04 | Deposito simulado aumenta saldo | T03 | todo | saldo sobe e extrato registra | |
 | T05 | Extrato lista movimentacoes em ordem | T04 | todo | extrato bate com as movimentacoes | |
