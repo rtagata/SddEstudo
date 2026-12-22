@@ -5,7 +5,7 @@ Ultima atualizacao: 2026-12-22, T04 concluida.
 Em 2026-12-22 foi registrada em AGENTS.md a regra de decisao:
 quando a spec nao responder uma escolha que altera comportamento,
 regra de negocio ou desenho, a assistente deve apresentar as opcoes
-ao Rafael com suas consequencias e parar para confirmar. Detalhes
+ao desenvolvedor com suas consequencias e parar para confirmar. Detalhes
 internos sem efeito visivel podem ser decididos autonomamente.
 
 ## Onde estamos

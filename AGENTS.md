@@ -18,7 +18,7 @@ Siga esta ordem antes de codar qualquer coisa:
 - Uma tarefa por vez, na ordem das dependencias.
 - Em ponto de decisao em aberto, quando a spec nao define o que fazer
   e a escolha altera comportamento, regra de negocio ou desenho, pare
-  e pergunte ao Rafael antes de implementar. Apresente as opcoes e a
+  e pergunte ao desenvolvedor antes de implementar. Apresente as opcoes e a
   consequencia de cada uma. Somente detalhes internos sem efeito
   visivel podem ser decididos pela assistente.
 - Tarefa so vira `done` com evidencia: teste passando ou commit.
