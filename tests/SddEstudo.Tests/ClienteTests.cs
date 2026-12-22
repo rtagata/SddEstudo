@@ -8,32 +8,37 @@ public class ClienteTests
         var cliente = Cliente.Criar("Ana Silva", "529.982.247-25");
 
         Assert.Equal("Ana Silva", cliente.Nome);
-        Assert.Equal("529.982.247-25", cliente.Documento);
+        Assert.Equal("52998224725", cliente.Documento);
     }
 
     [Theory]
-    [InlineData("123.456.789-00")]
-    [InlineData("11111111111")]
-    [InlineData("")]
-    public void Criar_com_documento_invalido_recusa_com_motivo(string documento)
+    [InlineData("", "Documento vazio.")]
+    [InlineData("529982247", "Tamanho do documento errado: informe 11 dígitos.")]
+    [InlineData("11111111111", "Documento com dígitos iguais.")]
+    [InlineData("52998224724", "Documento com dígito verificador errado.")]
+    [InlineData("5299822472A", "Documento contém letras.")]
+    [InlineData("529982247A25", "Documento contém letras.")]
+    public void Criar_com_documento_invalido_recusa_com_motivo(
+        string documento,
+        string motivoEsperado)
     {
         var exception = Assert.Throws<ArgumentException>(
             () => Cliente.Criar("Ana Silva", documento));
 
-        Assert.Contains("Documento inválido", exception.Message);
+        Assert.Contains(motivoEsperado, exception.Message);
     }
 
     [Fact]
-    public void TryCriar_retorna_motivo_quando_documento_invalido()
+    public void TryCriar_retorna_motivo_especifico_quando_documento_invalido()
     {
         var aceito = Cliente.TryCriar(
             "Ana Silva",
-            "123.456.789-00",
+            "52998224724",
             out var cliente,
             out var motivo);
 
         Assert.False(aceito);
         Assert.Null(cliente);
-        Assert.Equal("Documento inválido: informe um CPF válido.", motivo);
+        Assert.Equal("Documento com dígito verificador errado.", motivo);
     }
 }

@@ -9,13 +9,14 @@ public sealed class Cliente
             throw new ArgumentException("Nome do cliente é obrigatório.", nameof(nome));
         }
 
-        if (!ValidadorDocumento.EhCpfValido(documento))
+        var validacao = ValidadorDocumento.Validar(documento);
+        if (!validacao.Valido)
         {
-            throw new ArgumentException("Documento inválido: informe um CPF válido.", nameof(documento));
+            throw new ArgumentException(validacao.Motivo, nameof(documento));
         }
 
         Nome = nome.Trim();
-        Documento = documento;
+        Documento = validacao.Normalizado!;
     }
 
     public string Nome { get; }
@@ -38,10 +39,11 @@ public sealed class Cliente
             return false;
         }
 
-        if (!ValidadorDocumento.EhCpfValido(documento))
+        var validacao = ValidadorDocumento.Validar(documento);
+        if (!validacao.Valido)
         {
             cliente = null;
-            motivo = "Documento inválido: informe um CPF válido.";
+            motivo = validacao.Motivo;
             return false;
         }
 

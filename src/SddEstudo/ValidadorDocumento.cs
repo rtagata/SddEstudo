@@ -4,15 +4,34 @@ public static class ValidadorDocumento
 {
     public static bool EhCpfValido(string? documento)
     {
+        var resultado = Validar(documento);
+        return resultado.Valido;
+    }
+
+    public static (bool Valido, string? Normalizado, string? Motivo) Validar(string? documento)
+    {
         if (string.IsNullOrWhiteSpace(documento))
         {
-            return false;
+            return (false, null, "Documento vazio.");
         }
 
-        var cpf = new string(documento.Where(char.IsDigit).ToArray());
-        if (cpf.Length != 11 || cpf.All(digito => digito == cpf[0]))
+        if (documento.Any(char.IsLetter))
         {
-            return false;
+            return (false, null, "Documento contém letras.");
+        }
+
+        var cpf = new string(documento
+            .Where(digito => digito >= '0' && digito <= '9')
+            .ToArray());
+
+        if (cpf.Length != 11)
+        {
+            return (false, null, "Tamanho do documento errado: informe 11 dígitos.");
+        }
+
+        if (cpf.All(digito => digito == cpf[0]))
+        {
+            return (false, null, "Documento com dígitos iguais.");
         }
 
         var digitos = cpf.Select(digito => digito - '0').ToArray();
@@ -20,11 +39,16 @@ public static class ValidadorDocumento
         var primeiroDigitoVerificador = CalcularDigito(digitos[..9], 10);
         if (digitos[9] != primeiroDigitoVerificador)
         {
-            return false;
+            return (false, null, "Documento com dígito verificador errado.");
         }
 
         var segundoDigitoVerificador = CalcularDigito(digitos[..10], 11);
-        return digitos[10] == segundoDigitoVerificador;
+        if (digitos[10] != segundoDigitoVerificador)
+        {
+            return (false, null, "Documento com dígito verificador errado.");
+        }
+
+        return (true, cpf, null);
     }
 
     private static int CalcularDigito(ReadOnlySpan<int> digitos, int multiplicadorInicial)

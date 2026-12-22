@@ -1,6 +1,6 @@
 # STATE - onde paramos
 
-Ultima atualizacao: 2026-12-22, decisao de requisitos da T02 registrada.
+Ultima atualizacao: 2026-12-22, correção dos requisitos R1.1-R1.3 da T02 registrada.
 
 ## Onde estamos
 
@@ -26,6 +26,10 @@ T03: conta com saldo inicial zero.
 - T02 criada a validacao de CPF no modelo `Cliente`.
 - `dotnet test SddEstudo.slnx --no-restore`: passou com 5 testes aprovados.
 - `dotnet build SddEstudo.slnx --no-restore`: passou com 0 erros.
+- Em correção posterior à conferência, `Cliente.Documento` passou a guardar somente dígitos.
+- Letras foram adicionadas ao conjunto de recusas, com motivo específico.
+- Motivos específicos cobertos: vazio, tamanho errado, dígitos iguais e dígito verificador errado.
+- `dotnet test SddEstudo.slnx --no-restore`: passou com 8 testes aprovados.
 
 ## Armadilhas conhecidas
 
