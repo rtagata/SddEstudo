@@ -1,6 +1,6 @@
 # STATE - onde paramos
 
-Ultima atualizacao: 2026-12-22, T05 concluida.
+Ultima atualizacao: 2026-12-22, T06 concluida.
 
 Em 2026-12-22 foi registrada em AGENTS.md a regra de decisao:
 quando a spec nao responder uma escolha que altera comportamento,
@@ -38,7 +38,7 @@ T06 e o fechamento com README e modelo reutilizavel.
 
 ## Proxima tarefa
 
-T05: limite diario e auditoria.
+Nenhuma. Todas as tarefas T01 a T06 foram concluídas.
 
 ## Evidencias
 
@@ -64,6 +64,12 @@ T05: limite diario e auditoria.
   liberacao no dia seguinte pelo relogio falso e auditoria de
   deposito e transferencia.
 - `dotnet test SddEstudo.slnx --no-restore`: passou com 27 testes aprovados.
+- T06 fechou o estudo no README com o método SDD, ciclos de
+  mando, interrupção comprovada, correções de requisito e modelo
+  reutilizável da papelada.
+- Ajustes finais de T06: comandos 2 a 7 registrados literalmente
+  em blocos copiáveis, com os textos exatos dos comandos fornecidos,
+  e seção de como rodar com estrutura src/tests e cobertura da suíte.
 
 ## Armadilhas conhecidas
 

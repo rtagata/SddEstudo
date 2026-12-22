@@ -10,4 +10,4 @@ Done exige evidencia: teste passando ou commit.
 | T03 | Conta, deposito e extrato | T02 | done | conta nasce com saldo 0; deposito atualiza saldo e extrato; extrato lista movimentacoes em ordem | `dotnet test SddEstudo.slnx --no-restore`: 14 aprovados, incluindo data controlada por TimeProvider falso |
 | T04 | Transferencia, recusa sem saldo e idempotencia | T03 | done | A1, A2 e A3 da spec | `dotnet test SddEstudo.slnx --no-restore`: 23 aprovados; cobertura inclui repeticao fiel e conflito de chave |
 | T05 | Limite diario e auditoria | T04 | done | A4 e A5 da spec | `dotnet test SddEstudo.slnx --no-restore`: 27 aprovados; cobertura inclui teto, dia novo e auditoria |
-| T06 | Fechamento com README e modelo reutilizavel | T05 | todo | README e modelo permitem retomar o estudo em nova sessao | |
+| T06 | Fechamento com README e modelo reutilizavel | T05 | done | README e modelo permitem retomar o estudo em nova sessao | `dotnet test SddEstudo.slnx --no-restore`: 27 aprovados; README documenta método SDD, os comandos exatos, como rodar e modelo reutilizável |
